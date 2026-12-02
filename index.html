@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculateur de débit IPTV : HD, Full HD et 4K sur plusieurs écrans</title>
+<meta name="description" content="Calculateur gratuit : quel débit Internet faut-il pour l'IPTV en HD, Full HD ou 4K, sur 1 à 6 écrans ? Résultat instantané, conseils Wi-Fi et Ethernet.">
+<link rel="canonical" href="https://chocham123-wq.github.io/calculateur-debit-iptv/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Calculateur de débit IPTV (HD, Full HD, 4K)">
+<meta property="og:description" content="Quel débit Internet pour regarder l'IPTV sur plusieurs écrans ? Calcul instantané et conseils réseau.">
+<meta property="og:url" content="https://chocham123-wq.github.io/calculateur-debit-iptv/">
+<meta name="theme-color" content="#0E1A3A">
+<style>
+:root{--ink:#0E1A3A;--ink2:#3B4664;--muted:#5F6987;--line:#E3E7F0;--soft:#F5F7FB;--blue:#2347E0;--blue-l:#EAF0FF;--ok:#0B6B42;--ok-l:#E6F6EE;--warn:#8A5A00;--warn-l:#FFF4D6;--bad:#A12C2C;--bad-l:#FDECEC}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6;font-size:17px}
+.w{max-width:760px;margin:0 auto;padding:32px 20px 48px}
+h1{font-size:clamp(28px,4vw,38px);line-height:1.2;letter-spacing:-.02em;margin-bottom:12px}
+h2{font-size:22px;margin:36px 0 10px}
+p,li{color:var(--ink2)}
+.lead{font-size:18px;margin-bottom:24px}
+.card{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--soft)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:16px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+select,input{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.result{margin-top:18px;border-radius:12px;padding:18px;background:var(--blue-l)}
+.result b{font-size:32px;display:block;letter-spacing:-.02em}
+.verdict{margin-top:12px;padding:12px 14px;border-radius:10px;font-weight:600}
+.v-ok{background:var(--ok-l);color:var(--ok)}.v-warn{background:var(--warn-l);color:var(--warn)}.v-bad{background:var(--bad-l);color:var(--bad)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:10px;text-align:left}
+th{background:var(--soft)}
+ul{padding-left:22px;display:grid;gap:6px}
+a{color:var(--blue)}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareApplication","name":"Calculateur de débit IPTV","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"fr-FR","url":"https://chocham123-wq.github.io/calculateur-debit-iptv/","description":"Calcule le débit Internet nécessaire pour regarder l'IPTV en HD, Full HD ou 4K sur un ou plusieurs écrans.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@id":"https://frenchiptvpremium.com/#org"}},
+{"@type":"Organization","@id":"https://frenchiptvpremium.com/#org","name":"French IPTV Premium","url":"https://frenchiptvpremium.com/"}
+]}
+</script>
+</head>
+<body>
+<main class="w">
+<h1>Calculateur de débit IPTV</h1>
+<p class="lead">Combien de Mbit/s faut-il pour regarder l'IPTV sans coupure ? Choisissez la qualité et le nombre d'écrans qui regardent en même temps, puis entrez votre débit mesuré sur la TV.</p>
+
+<section class="card" aria-label="Calculateur">
+<div class="row">
+<div><label for="q">Qualité</label>
+<select id="q"><option value="5">HD (720p)</option><option value="8" selected>Full HD (1080p)</option><option value="25">4K Ultra HD</option></select></div>
+<div><label for="s">Écrans en même temps</label>
+<select id="s"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+<div><label for="d">Votre débit mesuré (Mbit/s)</label>
+<input id="d" type="number" min="0" step="1" inputmode="numeric" placeholder="ex. 50"></div>
+</div>
+<div class="result" role="status" aria-live="polite"><span>Débit conseillé</span><b id="need">—</b><span id="detail"></span><div id="verdict"></div></div>
+</section>
+
+<h2>Débit IPTV conseillé par qualité</h2>
+<table>
+<thead><tr><th>Qualité</th><th>1 écran</th><th>2 écrans</th><th>4 écrans</th></tr></thead>
+<tbody>
+<tr><td>HD (720p)</td><td>5 Mbit/s</td><td>10 Mbit/s</td><td>20 Mbit/s</td></tr>
+<tr><td>Full HD (1080p)</td><td>8 Mbit/s</td><td>16 Mbit/s</td><td>32 Mbit/s</td></tr>
+<tr><td>4K Ultra HD</td><td>25 Mbit/s</td><td>50 Mbit/s</td><td>100 Mbit/s</td></tr>
+</tbody>
+</table>
+<p>Le calculateur ajoute une marge de 30 % pour les autres usages de la maison (téléphones, mises à jour, visioconférences). La 4K suppose un appareil compatible H.265 (HEVC).</p>
+
+<h2>Le débit est bon mais l'image coupe ?</h2>
+<ul>
+<li><strong>Mesurez sur la TV elle-même</strong> : le téléphone posé à côté donne souvent un chiffre bien plus haut.</li>
+<li><strong>Évitez le Wi-Fi 2,4 GHz</strong> : passez en Ethernet ou en Wi-Fi 5 GHz, surtout pour la 4K.</li>
+<li><strong>Coupures uniquement le soir</strong> : si votre débit reste bon, ce sont les serveurs du fournisseur qui saturent aux heures de pointe.</li>
+</ul>
+<p>Pour un diagnostic complet, étape par étape, consultez le guide <a href="https://frenchiptvpremium.com/iptv-ne-fonctionne-plus/">IPTV qui ne fonctionne plus : causes et solutions</a>.</p>
+
+<footer>
+Outil gratuit et open source proposé par <a href="https://frenchiptvpremium.com/">French IPTV Premium</a>. Code source sur <a href="https://github.com/chocham123-wq/calculateur-debit-iptv">GitHub</a>, licence MIT.
+</footer>
+</main>
+<script src="calculateur.js"></script>
+</body>
+</html>
